@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #F7F2E7; color: #1e293b; font-family: 'Manrope', sans-serif; }
+* { box-sizing: border-box; }
+
+@layer components {
+  .section { @apply py-24 sm:py-28; }
+  .eyebrow { @apply text-xs font-bold tracking-[0.28em] text-gold; }
+  .section-title { @apply font-serif text-5xl leading-[0.95] text-forest sm:text-6xl; }
+  .nav-link { @apply relative py-2 text-sm font-semibold text-white/75 transition hover:text-white; }
+  .nav-link.active { @apply text-gold; }
+  .nav-link.active::after { content: ''; @apply absolute bottom-0 left-0 h-px w-full bg-gold; }
+  .btn-gold { @apply inline-flex items-center gap-2 rounded-sm bg-gold px-6 py-3.5 text-sm font-bold text-forest transition hover:bg-[#dab75f]; }
+  .btn-outline { @apply inline-flex items-center gap-2 border border-white/55 px-6 py-3.5 text-sm font-bold text-white transition hover:border-gold hover:text-gold; }
+  .feature-card { @apply flex min-h-36 items-center gap-5 border border-slate-200 bg-white p-6 shadow-[0_12px_45px_rgba(11,48,35,.06)] transition hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_18px_55px_rgba(11,48,35,.12)]; }
+  .feature-icon { @apply grid h-14 w-14 shrink-0 place-items-center rounded-full bg-cream text-forest; }
+  .location-card { @apply border border-white/15 bg-white/[0.04] p-6 transition hover:border-gold/60 hover:bg-white/[0.08]; }
+  .footer-title { @apply text-xs font-bold tracking-[0.25em] text-gold; }
+  .form-label { @apply mb-2 block text-xs font-bold uppercase tracking-wider text-forest/70; }
+  .form-input { @apply w-full rounded-sm border border-slate-200 bg-cream/40 px-4 py-3.5 outline-none transition placeholder:text-slate-400 focus:border-gold focus:ring-2 focus:ring-gold/15; }
+  .form-error { @apply mt-1.5 text-xs text-red-700; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

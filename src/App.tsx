@@ -7,8 +7,8 @@ import {
   Trees, University, Waves, X,
 } from 'lucide-react'
 
-const PHONE = '8897609387'
-const WHATSAPP = '918897609387'
+const PHONE = '8019412604'
+const WHATSAPP = '918019412604'
 
 const fade = {
   initial: { opacity: 0, y: 24 },

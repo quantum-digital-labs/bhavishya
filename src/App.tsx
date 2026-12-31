@@ -7,6 +7,12 @@ import {
   Trees, University, Waves, X,
 } from 'lucide-react'
 
+declare global {
+  interface Window {
+    dataLayer: Array<Record<string, unknown>>
+  }
+}
+
 const PHONE = '8019412604'
 const WHATSAPP = '918019412604'
 
@@ -265,6 +271,31 @@ function ContactPage() {
 }
 
 export default function App() {
+  useEffect(() => {
+    const trackWhatsAppClick = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return
+
+      const link = event.target.closest<HTMLAnchorElement>('a[href]')
+      if (!link) return
+
+      const hostname = link.hostname.toLowerCase()
+      if (
+        hostname !== 'wa.me' &&
+        !hostname.endsWith('.wa.me') &&
+        hostname !== 'whatsapp.com' &&
+        !hostname.endsWith('.whatsapp.com')
+      ) return
+
+      window.dataLayer.push({
+        event: 'whatsapp_click',
+        whatsapp_link_url: link.href,
+      })
+    }
+
+    document.addEventListener('click', trackWhatsAppClick)
+    return () => document.removeEventListener('click', trackWhatsAppClick)
+  }, [])
+
   return (
     <>
       <ScrollToTop />
